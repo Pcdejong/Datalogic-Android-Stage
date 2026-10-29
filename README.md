@@ -39,7 +39,7 @@ With setting this parameter to TRUE:
 	When multiple firmware are found for the same terminal the batch file will select the firmware with the highest version number.
 	
 
-# DXU Config files (1.0)
+# DXU Config files (1.0) (deprecated since 7.2)
 You can also add a dxu configuration file in the folder. This will be applied to the device.
 
 # Apk files (1.0)
@@ -66,13 +66,13 @@ If you have handscanner files (*.proconfig) in your root (or config folder) they
 # Visual Formatter (3.2)
 If you have a seperate Visual Formatter file it will be automaticly copied and installed. Excellent way of testing your VF projects!
 
-# Velocity config files (3.4)
+# Velocity config files (3.4) (deprecated since 7.2)
 Velocity config files that are found in the root (or config folder) will be automaticly copied to the right folder of the device.
 
-# Xtralogic config files (4.9)
+# Xtralogic config files (4.9) (deprecated since 7.2)
 Xtralogic config file (xtralogic-config.xml) that is found in the root (or config folder) will be automaticly copied to the right folder of the device. For more info and an example file see the MDM section in the documenation: https://www.xtralogic.com/remote-desktop-client-documentation/
 
-# Glink config files (5.0)
+# Glink config files (5.0) (deprecated since 7.2)
 Glink config file (config.glinki) that is found in the root (or config folder) will be automaticly copied to the right folder of the device. Since there are VT, 5250 and 3270 versions the file will search which version is installed and copy to the correct version (If multiple versions are installed this will problably not work)
 
 # Scan2Deploy Studio files (4.1)
@@ -82,10 +82,10 @@ not yet installed. If a tar file is found it will be automaticly copied. A paylo
 Choose the Copy Data > Copy encrypted Data. This data will be stored in a text file with the same name as the tar file
 If you re-create the tar file make sure you delete the text file or renew the data with the payload from Scan2Deploy Studio.
 
-# Surelock/Surefox settings file (4.3)
+# Surelock/Surefox settings file (4.3) (deprecated)
 Automatic copy and import of Surelock and Surefox Settings file into the device. (Removed in 4.9 and reverted to the autoimport function)
 
-# Surelock autostart (5.0)
+# Surelock autostart (5.0) (deprecated)
 When you change the "SurelockRun" parameter to TRUE Surelock will be automaticly started at the end.
 
 # Wifi network (5.2)
@@ -190,3 +190,29 @@ If you have wishes for new enhancements also do not hesitate to contact me.
     Version 5.1 Bugfix on Espresso firmware installations.
     Version 5.2 Added support for Wifi configuring WPA2 networks. Added support for autoreboot a terminal. 
     Version 5.3 Bugfix on Glink config files. Added Espresso folder to the zip file.
+	Version 5.4 Make sure DXU is started before a DXU file is applied.
+	Version 5.5 Changed the adb status check to an individual check. So you can still use the files when for example a different terminal is doing a sideload update.
+	Version 5.6 Added DefaultScanParameters and DisableLockscreen parameters to easily set some default parameters and to disable the lockscreen
+	Version 5.7 Changed the model check to the adb status (works much faster). Fixed the JTA6 firmware update.
+	Version 5.8 Initial support for firmware update JTA22. Created support for more sideload devices. (currently SX5 and JTA22)
+	Version 5.9 Skipped sideload for incremenatal firmware.
+	Version 6.0 Fix for Memor 20 Android 11 firmware
+	Version 6.1 Fix for Security updates on SX5 and M20 firmware
+	Version 6.2 Support for Memor 20 sideload
+	Version 6.3 Create a check on the Scan2deploy payload if it's gets so big that it exceeds the limit of 1022 characters. Give the option to modify the payload manually. 
+	Version 6.4 Firmware support for the JTA22.
+	Version 6.5 Initial support for Memor11
+	Version 6.6 Support for Memor11
+	Version 6.7 Added support for JTA22 CR (Kyoto) versions.
+	Version 6.8 Added support to turn off the usb debugging on exit of the process.
+	Version 6.9 Initial support for Memor 30
+	Version 7.0 Support for Memor 30/35
+	Version 7.1 Initial support for Memor 12
+	Version 7.2 Update on Scan2Deploy tar files and added support for JSON files. Deprecation of DXU, GLink, Velocity, Copy files and more (cleanup ;-))
+	Version 7.3 Support Memor 12/17/30/35 combined firmware files
+	Version 7.4 Update for multiple prefixes. Installation of Espresso files first. Wait for the device to come back. Check on files to be copied correctly to the device (firmware, espresso, scan2deploy)
+	Version 7.5 Fix for Scan2Deploy files with spaces.
+	Version 7.6 Update to do better support the installation for Espresso files.
+	Version 7.7 Updated for support for Joya Touch Smart
+	Version 7.8 Solved adb bug
+	Version 7.9 Update for FalconX6* and SkorpioX4
